@@ -1,8 +1,18 @@
-const botao = document.getElementById("trigger-action");
+function add(){
 
-botao.addEventListener("click", function(){
+const input = document.getElementById("tarefa");
+const texto = input.value;
 
-document.getElementById("display-msg").innerText =
-"Texto foi alterado";
+if(texto === "") return;
 
-});
+const li = document.createElement("li");
+
+li.className = "list-group-item";
+
+li.innerText = texto;
+
+document.getElementById("minhaLista").appendChild(li);
+
+input.value = "";
+
+}
