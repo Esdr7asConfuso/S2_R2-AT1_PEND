@@ -23,7 +23,6 @@ botao.addEventListener("click", function(){
         mensagem.innerHTML =
         '<span class="text-danger">Tarefa vazia!</span>';
 
-        // Interrompe a execução do código
         return;
     }
 
@@ -33,22 +32,31 @@ botao.addEventListener("click", function(){
     // Adiciona uma classe 
     li.className = "list-group-item";
 
-    // Coloca o texto digitado
-    li.innerText = texto;
+    // ===== NOVO: checkbox =====
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "form-check-input me-2";
 
-    // Botão para remover
-    const btnRemover = document.createElement("button");
-    btnRemover.innerText = "Remover";
-    btnRemover.className = "btn btn-danger btn-sm ms-2"
+    // Texto da tarefa
+    const span = document.createElement("span");
+    span.innerText = texto;
 
-    // Remoção da tarefa
-    btnRemover.addEventListener("click", function(){
-        li.remove();
+    // Evento de mudança (marcar/desmarcar)
+    checkbox.addEventListener("change", function(){
+
+        if(checkbox.checked){
+            span.style.textDecoration = "line-through";
+            span.style.color = "gray";
+        } else {
+            span.style.textDecoration = "none";
+            span.style.color = "white";
+        }
+
     });
 
-    // Adiciona o botão dentro do <li>
-    li.appendChild(btnRemover);
-    // ===== FIM =====
+    // Adiciona checkbox e texto no <li>
+    li.appendChild(checkbox);
+    li.appendChild(span);
 
     // Adiciona o elemento dentro da lista
     lista.appendChild(li);
